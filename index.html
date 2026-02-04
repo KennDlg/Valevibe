@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Valentine's Day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fff5f7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Balloon container */
+        .balloons-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 60px;
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+            transform-origin: center;
+            bottom: -100px;
+        }
+
+        .balloon:before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 50px;
+            background-color: rgba(0,0,0,0.2);
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .balloon-heart {
+            background-color: #ff6b9d;
+            transform: rotate(45deg);
+        }
+
+        .balloon-heart:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ff6b9d;
+            border-radius: 50%;
+            top: 0;
+            left: -25px;
+        }
+
+        .balloon-heart:before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ff6b9d;
+            border-radius: 50%;
+            top: -25px;
+            left: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+            margin: 20px;
+        }
+
+        h1 {
+            color: #1a1a1a;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        .heart {
+            font-size: 2.8em;
+            margin: 20px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.1); }
+            10% { transform: scale(1); }
+            15% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        .message {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin: 25px 0;
+            font-weight: 300;
+        }
+
+        .button-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            font-size: 1em;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            background: white;
+            color: #333;
+            min-height: 48px;
+            touch-action: manipulation;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:hover {
+            border-color: #ff6b9d;
+            color: #ff6b9d;
+        }
+
+        .btn-primary {
+            background: #ff6b9d;
+            color: white;
+            border-color: #ff6b9d;
+        }
+
+        .btn-primary:hover {
+            background: #ff5285;
+            border-color: #ff5285;
+            color: white;
+        }
+
+        .music-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        audio {
+            width: 100%;
+            max-width: 400px;
+            margin: 10px 0;
+        }
+
+        /* Custom Alert Box */
+        .custom-alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .alert-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .alert-message {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .alert-ok {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: 500;
+            min-height: 44px;
+            width: 100%;
+        }
+
+        .alert-ok:active {
+            transform: scale(0.98);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .heart {
+                font-size: 2.2em;
+            }
+
+            .message {
+                font-size: 1em;
+                margin: 20px 0;
+            }
+
+            .button-container {
+                gap: 10px;
+                margin-top: 25px;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.95em;
+                width: 100%;
+            }
+            
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .balloon {
+                width: 40px;
+                height: 50px;
+            }
+            
+            .balloon-heart:after,
+            .balloon-heart:before {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .alert-content {
+                padding: 20px;
+                margin: 10px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .button-container {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Balloon background -->
+    <div class="balloons-container" id="balloonsContainer"></div>
+    
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>Happy Valentine's Day</h1>
+        <p class="message">A special message just for you</p>
+        
+        <div class="button-container">
+            <button class="btn btn-primary" id="messageBtn">Open Message</button>
+        </div>
+
+        <div class="music-section">
+            <p style="color: #666; font-size: 0.95em; margin-bottom: 10px;">🎵 Silent Sanctuary - Kundiman</p>
+            <audio controls>
+                <source src="kundiman.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <div style="margin-top: 15px;">
+                <button class="btn" id="meaningBtn">
+                    Look:>>>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Custom alert function for mobile compatibility
+        function showAlert(message) {
+            // Remove any existing alert
+            const existingAlert = document.querySelector('.custom-alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+            
+            // Create new alert
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'custom-alert';
+            alertDiv.innerHTML = `
+                <div class="alert-content">
+                    <div class="alert-message">${message}</div>
+                    <button class="alert-ok" onclick="this.closest('.custom-alert').remove()">OK</button>
+                </div>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            // Auto-remove alert if clicked outside (optional)
+            alertDiv.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.remove();
+                }
+            });
+        }
+
+        // Balloon management - FIXED for mobile
+        let balloonCount = 0;
+        const maxBalloons = 6;
+        
+        function createBalloon() {
+            if (balloonCount >= maxBalloons) return;
+            
+            const container = document.getElementById('balloonsContainer');
+            const colors = ['#ff6b9d', '#ff5285', '#ff3b6d', '#ff2455'];
+            
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon', 'balloon-heart');
+            
+            // Random properties for each balloon
+            const size = 35 + Math.random() * 25;
+            const left = Math.random() * 90 + 5;
+            const duration = 10 + Math.random() * 5;
+            const delay = Math.random() * 2;
+            const colorIndex = Math.floor(Math.random() * colors.length);
+            
+            balloon.style.width = `${size}px`;
+            balloon.style.height = `${size}px`;
+            balloon.style.left = `${left}%`;
+            balloon.style.backgroundColor = colors[colorIndex];
+            balloon.style.animationDuration = `${duration}s`;
+            balloon.style.animationDelay = `${delay}s`;
+            
+            container.appendChild(balloon);
+            
+            balloonCount++;
+            
+            // Remove balloon and create new one when animation completes
+            setTimeout(() => {
+                if (balloon.parentNode) {
+                    balloon.remove();
+                    balloonCount--;
+                    
+                    // Create a new balloon after a random delay
+                    setTimeout(createBalloon, 1000 + Math.random() * 2000);
+                }
+            }, (duration + delay) * 1000);
+        }
+        
+        // Initialize balloons when page loads
+        function initializeBalloons() {
+            // Check if mobile device
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            // Create initial balloons (fewer on mobile)
+            const initialBalloons = isMobile ? 3 : 4;
+            
+            for (let i = 0; i < initialBalloons; i++) {
+                setTimeout(() => createBalloon(), i * 800);
+            }
+            
+            // Keep checking and maintaining balloons
+            setInterval(() => {
+                if (balloonCount < maxBalloons / 2) {
+                    createBalloon();
+                }
+            }, 4000);
+        }
+
+        // Event listeners for buttons (mobile-friendly)
+        document.getElementById('messageBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const message = "I can't believe we made it this long together, this was my first time creating such a thing like this and i'm so proud of it. My very first gift I have for you. Although it's not much, I hope you like it. I hope we can meet so that I can give you more gifts in person. I love you so much my dear Kaizha. Happy Valentine's Day! ❤️";
+            showAlert(message);
+        });
+
+        document.getElementById('meaningBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const meaning = "The overarching theme of \"Kundiman\" revolves around the deep emotional connection and yearning that comes with love, often reflecting the complexities of relationships and the bittersweet nature of longing.";
+            showAlert(meaning);
+        });
+
+        // Initialize everything when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            initializeBalloons();
+        });
+
+        // Handle orientation change on mobile
+        window.addEventListener('orientationchange', function() {
+            setTimeout(initializeBalloons, 300);
+        });
+    </script>
+</body>
+</html>
